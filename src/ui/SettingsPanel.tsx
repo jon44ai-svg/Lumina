@@ -1,6 +1,7 @@
 import { Settings2 } from 'lucide-react';
 import type { ChannelMode, Settings } from '../domain';
 import { autoConcurrency } from '../domain';
+import { Picker } from './Picker';
 
 interface Props {
   settings: Settings;
@@ -37,17 +38,22 @@ export function SettingsPanel({ settings, onChange, apiKey, onApiKey, notify, on
           <div className="grid2">
             <div className="field">
               <label>Max height</label>
-              <select value={settings.videoMaxHeight} onChange={(e) => onChange({ videoMaxHeight: Number(e.target.value) })}>
-                <option value={0}>Original</option><option value={1080}>1080p</option>
-                <option value={720}>720p</option><option value={480}>480p</option><option value={360}>360p</option>
-              </select>
+              <Picker label="Max height" value={settings.videoMaxHeight}
+                onChange={(videoMaxHeight) => onChange({ videoMaxHeight })}
+                options={[
+                  { value: 0, label: 'Original' }, { value: 1080, label: '1080p' },
+                  { value: 720, label: '720p' }, { value: 480, label: '480p' },
+                  { value: 360, label: '360p' },
+                ]} />
             </div>
             <div className="field">
               <label>Frame rate</label>
-              <select value={settings.videoFps} onChange={(e) => onChange({ videoFps: Number(e.target.value) })}>
-                <option value={0}>Original</option><option value={30}>30 fps</option>
-                <option value={24}>24 fps</option><option value={15}>15 fps</option>
-              </select>
+              <Picker label="Frame rate" value={settings.videoFps}
+                onChange={(videoFps) => onChange({ videoFps })}
+                options={[
+                  { value: 0, label: 'Original' }, { value: 30, label: '30 fps' },
+                  { value: 24, label: '24 fps' }, { value: 15, label: '15 fps' },
+                ]} />
             </div>
           </div>
         </>
@@ -56,17 +62,22 @@ export function SettingsPanel({ settings, onChange, apiKey, onApiKey, notify, on
       <div className="grid2">
         <div className="field">
           <label>Sample rate</label>
-          <select value={settings.sampleRateHz} onChange={(e) => custom({ sampleRateHz: Number(e.target.value) })}>
-            <option value={0}>Auto (original)</option><option value={44100}>44.1 kHz</option>
-            <option value={32000}>32 kHz</option><option value={22050}>22.05 kHz</option>
-            <option value={16000}>16 kHz (speech)</option><option value={11025}>11.025 kHz</option>
-          </select>
+          <Picker label="Sample rate" value={settings.sampleRateHz}
+            onChange={(sampleRateHz) => custom({ sampleRateHz })}
+            options={[
+              { value: 0, label: 'Auto (original)' }, { value: 44100, label: '44.1 kHz' },
+              { value: 32000, label: '32 kHz' }, { value: 22050, label: '22.05 kHz' },
+              { value: 16000, label: '16 kHz (speech)' }, { value: 11025, label: '11.025 kHz' },
+            ]} />
         </div>
         <div className="field">
           <label>Channels</label>
-          <select value={settings.channels} onChange={(e) => custom({ channels: e.target.value as ChannelMode })}>
-            <option value="auto">Auto</option><option value="mono">Mono</option><option value="stereo">Stereo</option>
-          </select>
+          <Picker<ChannelMode> label="Channels" value={settings.channels}
+            onChange={(channels) => custom({ channels })}
+            options={[
+              { value: 'auto', label: 'Auto' }, { value: 'mono', label: 'Mono' },
+              { value: 'stereo', label: 'Stereo' },
+            ]} />
         </div>
       </div>
 
